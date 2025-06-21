@@ -283,7 +283,7 @@ lemma elementary_row_multiplication_eq_of_left_mul_elementaryMatrix_row_multipli
   {
     simp[hr,diagonal]
   }
-lemma elementary_col_multiplication_eq_of_left_mul_elementaryMatrix_col_multiplication (A : Matrix ( m) ( n) R)(i:  n )(x : R)(hx : x ≠ 0):
+lemma elementary_col_multiplication_eq_of_right_mul_elementaryMatrix_col_multiplication (A : Matrix ( m) ( n) R)(i:  n )(x : R)(hx : x ≠ 0):
   elementary_col_multiplication A i x hx = A * (col_multiplication _ _ i x hx) := by
   apply Matrix.ext
   intro r c
@@ -445,7 +445,7 @@ section row_switch_properties
 theorem row_switch_inv : (row_switch n _ i j) * (row_switch n R i j) = (1: Matrix n n R) := by
   rw [← elementary_row_switch_eq_of_left_mul_elementaryMatrix_row_switch,row_switch,elementary_row_switch_involutive]
   exact diagonal_one
-
+#check Invertible
 /--初等行交换后单位矩阵的逆是本身-/
 theorem row_switch_inv_eq_row_switch (i j: n): (row_switch n R i j )⁻¹ = row_switch n R i j:= by
   apply Matrix.inv_eq_left_inv

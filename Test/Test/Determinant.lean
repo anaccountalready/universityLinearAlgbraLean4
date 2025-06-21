@@ -4,6 +4,8 @@ import Mathlib.Data.Matrix.Basic
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.Linarith
+import Paperproof
+import Mathlib.Tactic.Explode
 /-!
 # theorems of Determinant
 
@@ -119,7 +121,7 @@ theorem sum_of_prod_row_cofactor_zero {n : ℕ }(A : Matrix (Fin (n.succ)) (Fin 
 /--n阶行列式的任一列的各元与另一列对应元的代数余子式乘积之和为零-/
 theorem sum_of_prod_col_cofactor_zero {n : ℕ }(A : Matrix (Fin (n.succ)) (Fin (n.succ)) R) (i j :Fin (n.succ) )(hij : i ≠ j) : ∑ k : Fin (n.succ), A k i * cofactor A k j = 0 :=by
   trans ∑ k : Fin n.succ, Aᵀ i k * cofactor Aᵀ j k
-  show ∑ k : Fin (n.succ), A k i * cofactor A k j = ∑ k : Fin n.succ, Aᵀ i k * cofactor Aᵀ j k
+  show ∑ k : Fin n.succ, A k i * cofactor A k j = ∑ k : Fin n.succ, Aᵀ i k * cofactor Aᵀ j k
   {
     apply Finset.sum_congr rfl
     intro k hk
@@ -145,5 +147,5 @@ theorem sum_of_prod_col_cofactor_zero {n : ℕ }(A : Matrix (Fin (n.succ)) (Fin 
     exact sum_of_prod_row_cofactor_zero (Aᵀ) i j hij
   }
 
-
+-- #explode sum_of_prod_row_cofactor_zero
 end Determinant
